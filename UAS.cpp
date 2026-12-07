@@ -417,3 +417,202 @@ void simulasiTraversal() {
     BFS(0);
     DFS(0);
 }
+
+void dijkstra(int tujuan) {
+    int dist[N];
+    int parent[N];
+    bool visited[N] = {false};
+
+    for (int i = 0; i < N; i++) {
+        dist[i] = INT_MAX;
+        parent[i] = -1;
+    }
+
+    dist[0] = 0;
+
+    for (int i = 0; i < N; i++) {
+        int u = -1;
+
+        for (int j = 0; j < N; j++) {
+            if (!visited[j] && (u == -1 || dist[j] < dist[u])) {
+                u = j;
+            }
+        }
+
+        if (u == -1 || dist[u] == INT_MAX)
+            break;
+
+        visited[u] = true;
+
+        for (auto edge : graph[u]) {
+            int v = edge.first;
+            int w = edge.second;
+
+            if (!visited[v] && dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+                parent[v] = u;
+            }
+        }
+    }
+
+    if (dist[tujuan] == INT_MAX) {
+        cout << "Rute tidak ditemukan.\n";
+        return;
+    }
+
+    vector<int> rute;
+    int sekarang = tujuan;
+
+    while (sekarang != -1) {
+        rute.push_back(sekarang);
+        sekarang = parent[sekarang];
+    }
+
+    reverse(rute.begin(), rute.end());
+
+    cout << "\nRute terpendek: ";
+
+    for (int i = 0; i < (int)rute.size(); i++) {
+        cout << rute[i];
+
+        if (i < (int)rute.size() - 1)
+            cout << " -> ";
+    }
+
+    int biaya = dist[tujuan] * 3500;
+
+    cout << "\nTotal jarak: " << dist[tujuan] << " km";
+    cout << "\nBiaya transportasi: Rp " << biaya << endl;
+}
+
+void menuDijkstra() {
+    int tujuan;
+
+    cout << "\nDaftar Titik Wisata\n";
+
+    for (int i = 0; i < N; i++) {
+        cout << "Titik " << i << endl;
+    }
+
+    cout << "\nTitik awal: 0";
+    cout << "\nMasukkan titik tujuan (1-9): ";
+    cin >> tujuan;
+
+    if (tujuan < 1 || tujuan >= N) {
+        cout << "Titik tujuan tidak valid.\n";
+        return;
+    }
+
+    dijkstra(tujuan);
+}
+
+void primMST() {
+    int parent[N];
+    int key[N];
+    bool mstSet[N] = {false};
+
+    for (int i = 0; i < N; i++) {
+        key[i] = INT_MAX;
+        parent[i] = -1;
+    }
+
+    key[0] = 0;
+
+    for (int count = 0; count < N - 1; count++) {
+        int u = -1;
+
+        for (int v = 0; v < N; v++) {
+            if (!mstSet[v] && (u == -1 || key[v] < key[u])) {
+                u = v;
+            }
+        }
+
+        if (u == -1 || key[u] == INT_MAX)
+            break;
+
+        mstSet[u] = true;
+
+        for (auto edge : graph[u]) {
+            int v = edge.first;
+            int w = edge.second;
+
+            if (!mstSet[v] && w < key[v]) {
+                parent[v] = u;
+                key[v] = w;
+            }
+        }
+    }
+
+    int totalJarak = 0;
+    int jumlahJalur = 0;
+
+    cout << "\nJalur Shuttle Minimum\n";
+
+    for (int i = 1; i < N; i++) {
+        if (parent[i] != -1) {
+            cout << parent[i] << " - " << i
+                 << " : " << key[i] << " km\n";
+
+            totalJarak += key[i];
+            jumlahJalur++;
+        }
+    }
+
+    cout << "\nJumlah titik: " << N;
+    cout << "\nJumlah jalur: " << jumlahJalur;
+    cout << "\nTotal jarak MST: " << totalJarak << " km\n";
+}
+
+int main() {
+    system("cls");
+    buatHashPaket();
+    buatGraph();
+
+    int pilihan;
+
+    do {
+        cout << "\n===== SISTEM PAKET WISATA =====\n";
+        cout << "1. Sorting Paket Wisata\n";
+        cout << "2. Cari ID Paket (Hashing)\n";
+        cout << "3. Searching Paket Wisata\n";
+        cout << "4. Menu Booking\n";
+        cout << "5. Simulasi BFS dan DFS\n";
+        cout << "6. Rute Terpendek (Dijkstra)\n";
+        cout << "7. Jalur Shuttle Minimum (Prim MST)\n";
+        cout << "0. Keluar\n";
+        cout << "Pilihan: ";
+        cin >> pilihan;
+
+        switch (pilihan) {
+            case 1:
+                sortingPaket();
+                break;
+            case 2:
+                cariIDPaket();
+                break;
+            case 3:
+                searchingPaket();
+                break;
+            case 4:
+                menuBooking();
+                break;
+            case 5:
+                simulasiTraversal();
+                break;
+            case 6:
+                menuDijkstra();
+                break;
+            case 7:
+                primMST();
+                break;
+            case 0:
+                cout << "Terima kasih.\n";
+                break;
+            default:
+                cout << "Pilihan tidak valid.\n";
+        }
+
+    } while (pilihan != 0);
+
+    return 0;
+}
