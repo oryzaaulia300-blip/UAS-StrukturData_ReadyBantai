@@ -333,3 +333,87 @@ void menuBooking() {
         }
     } while (pilih != 0);
 }
+
+const int N = 10;
+vector<pair<int, int>> graph[N];
+
+void tambahEdge(int u, int v, int w) {
+    graph[u].push_back({v, w});
+    graph[v].push_back({u, w});
+}
+
+void buatGraph() {
+    tambahEdge(0, 1, 5);
+    tambahEdge(0, 4, 7);
+    tambahEdge(0, 2, 3);
+    tambahEdge(1, 3, 4);
+    tambahEdge(1, 5, 6);
+    tambahEdge(3, 7, 8);
+    tambahEdge(3, 5, 3);
+    tambahEdge(5, 7, 4);
+    tambahEdge(5, 9, 7);
+    tambahEdge(7, 9, 2);
+    tambahEdge(4, 2, 2);
+    tambahEdge(4, 6, 5);
+    tambahEdge(4, 8, 6);
+    tambahEdge(2, 6, 9);
+    tambahEdge(6, 8, 3);
+    tambahEdge(8, 9, 5);
+}
+
+void BFS(int awal) {
+    bool visited[N] = {false};
+    queue<int> q;
+
+    visited[awal] = true;
+    q.push(awal);
+
+    cout << "Urutan BFS: ";
+
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+
+        cout << u << " ";
+
+        vector<pair<int, int>> tetangga = graph[u];
+        sort(tetangga.begin(), tetangga.end());
+
+        for (int i = 0; i < (int)tetangga.size(); i++) {
+            int v = tetangga[i].first;
+            if (!visited[v]) {
+                visited[v] = true;
+                q.push(v);
+            }
+        }
+    }
+    cout << endl;
+}
+
+void DFSUtil(int u, bool visited[]) {
+    visited[u] = true;
+    cout << u << " ";
+
+    vector<pair<int, int>> tetangga = graph[u];
+    sort(tetangga.begin(), tetangga.end());
+
+    for (int i = 0; i < (int)tetangga.size(); i++) {
+        int v = tetangga[i].first;
+        if (!visited[v]) {
+            DFSUtil(v, visited);
+        }
+    }
+}
+
+void DFS(int awal) {
+    bool visited[N] = {false};
+    cout << "Urutan DFS: ";
+    DFSUtil(awal, visited);
+    cout << endl;
+}
+
+void simulasiTraversal() {
+    cout << "\nSimulasi BFS & DFS (Titik awal: 0)\n";
+    BFS(0);
+    DFS(0);
+}
