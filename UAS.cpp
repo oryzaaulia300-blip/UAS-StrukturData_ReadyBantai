@@ -200,3 +200,136 @@ void searchingPaket() {
         cout << "Pilihan tidak valid!\n";
     }
 }
+
+struct Booking {
+    int idBooking;
+    vector<Paket> daftarPaket;
+    int total;
+};
+
+unordered_map<int, Booking> riwayatBooking;
+vector<Paket> keranjang;
+int nomorBooking = 1001;
+
+void tambahKeranjang() {
+    int id;
+    cout << "\nMasukkan ID paket: ";
+    cin >> id;
+
+    if (hashPaket.find(id) == hashPaket.end()) {
+        cout << "ID paket tidak ditemukan.\n";
+        return;
+    }
+
+    keranjang.push_back(hashPaket[id]);
+    cout << "Paket berhasil ditambahkan.\n";
+}
+
+void tampilKeranjang() {
+    if (keranjang.empty()) {
+        cout << "\nKeranjang masih kosong.\n";
+        return;
+    }
+
+    int total = 0;
+    cout << "\nKeranjang Booking:\n";
+
+    for (int i = 0; i < (int)keranjang.size(); i++) {
+        cout << i + 1 << ". " << keranjang[i].nama << " - Rp " << keranjang[i].harga << endl;
+        total += keranjang[i].harga;
+    }
+
+    cout << "Total: Rp " << total << endl;
+}
+
+void hapusKeranjang() {
+    tampilKeranjang();
+
+    if (keranjang.empty()) {
+        return;
+    }
+
+    int nomor;
+    cout << "Nomor paket yang dihapus: ";
+    cin >> nomor;
+
+    if (nomor < 1 || nomor > (int)keranjang.size()) {
+        cout << "Nomor tidak valid.\n";
+        return;
+    }
+
+    keranjang.erase(keranjang.begin() + nomor - 1);
+    cout << "Paket berhasil dihapus.\n";
+}
+
+void checkout() {
+    if (keranjang.empty()) {
+        cout << "Keranjang masih kosong.\n";
+        return;
+    }
+
+    Booking b;
+    b.idBooking = nomorBooking++;
+    b.daftarPaket = keranjang;
+    b.total = 0;
+
+    for (int i = 0; i < (int)keranjang.size(); i++) {
+        b.total += keranjang[i].harga;
+    }
+
+    riwayatBooking[b.idBooking] = b;
+
+    cout << "\nCheckout berhasil.\n";
+    cout << "ID Booking : " << b.idBooking << endl;
+    cout << "Total Bayar: Rp " << b.total << endl;
+
+    keranjang.clear();
+}
+
+void cariRiwayat() {
+    int id;
+    cout << "\nMasukkan ID Booking: ";
+    cin >> id;
+
+    if (riwayatBooking.find(id) == riwayatBooking.end()) {
+        cout << "Riwayat tidak ditemukan.\n";
+        return;
+    }
+
+    Booking b = riwayatBooking[id];
+
+    cout << "\nDetail Riwayat Booking\n";
+    cout << "ID Booking: " << b.idBooking << endl;
+
+    for (int i = 0; i < (int)b.daftarPaket.size(); i++) {
+        cout << "- " << b.daftarPaket[i].nama << " (Rp " << b.daftarPaket[i].harga << ")\n";
+    }
+
+    cout << "Total: Rp " << b.total << endl;
+}
+
+void menuBooking() {
+    int pilih;
+
+    do {
+        cout << "\nMenu Booking\n";
+        cout << "1. Tambah paket ke keranjang\n";
+        cout << "2. Lihat keranjang\n";
+        cout << "3. Hapus paket\n";
+        cout << "4. Checkout\n";
+        cout << "5. Cari riwayat booking\n";
+        cout << "0. Kembali\n";
+        cout << "Pilihan: ";
+        cin >> pilih;
+
+        switch (pilih) {
+            case 1: tambahKeranjang(); break;
+            case 2: tampilKeranjang(); break;
+            case 3: hapusKeranjang(); break;
+            case 4: checkout(); break;
+            case 5: cariRiwayat(); break;
+            case 0: break;
+            default: cout << "Pilihan tidak valid.\n";
+        }
+    } while (pilih != 0);
+}
