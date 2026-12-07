@@ -40,6 +40,14 @@ vector<Paket> paket = {
     {220, "Wahana Outbound & Flying Fox", "Hiburan", 160000}
 };
 
+unordered_map<int, Paket> hashPaket;
+
+void buatHashPaket() {
+    for (auto p : paket) {
+        hashPaket[p.id] = p;
+    }
+}
+
 void tampilPaket(vector<Paket> data) {
     cout << "\nData Paket Wisata\n";
     cout << left << setw(6) << "ID"
@@ -87,4 +95,108 @@ void sortingPaket() {
     }
 
     tampilPaket(data);
+}
+
+void cariIDPaket() {
+    int id;
+
+    cout << "\nMasukkan ID paket: ";
+    cin >> id;
+
+    if (hashPaket.find(id) != hashPaket.end()) {
+        Paket p = hashPaket[id];
+
+        cout << "\nPaket ditemukan!\n";
+        cout << "ID       : " << p.id << endl;
+        cout << "Nama     : " << p.nama << endl;
+        cout << "Kategori : " << p.kategori << endl;
+        cout << "Harga    : Rp " << p.harga << endl;
+    }
+    else {
+        cout << "Paket tidak ditemukan.\n";
+    }
+}
+
+void searchingPaket() {
+    int pilihan;
+
+    cout << "\n=== PENCARIAN PAKET WISATA ===\n";
+    cout << "1. Berdasarkan nama (Linear Search)\n";
+    cout << "2. Berdasarkan harga (Binary Search)\n";
+    cout << "Pilihan: ";
+    cin >> pilihan;
+
+    if (pilihan == 1) {
+        string nama;
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+        cout << "Masukkan nama destinasi: ";
+        getline(cin, nama);
+
+        bool ditemukan = false;
+
+        for (auto p : paket) {
+            if (p.nama.find(nama) != string::npos) {
+                cout << "\nID: " << p.id
+                     << " | " << p.nama
+                     << " | Rp " << p.harga << endl;
+                ditemukan = true;
+            }
+        }
+
+        if (!ditemukan)
+            cout << "Paket tidak ditemukan.\n";
+    }
+    else if (pilihan == 2) {
+        int harga;
+        cout << "Masukkan harga paket: Rp ";
+        cin >> harga;
+
+        vector<Paket> data = paket;
+
+        sort(data.begin(), data.end(), [](Paket a, Paket b) {
+            return a.harga < b.harga;
+        });
+
+        int kiri = 0;
+        int kanan = data.size() - 1;
+        int tengah;
+        bool ditemukan = false;
+
+        while (kiri <= kanan) {
+            tengah = (kiri + kanan) / 2;
+
+            if (data[tengah].harga == harga) {
+                int i = tengah;
+
+                while (i >= 0 && data[i].harga == harga)
+                    i--;
+
+                i++;
+
+                while (i < (int)data.size() && data[i].harga == harga) {
+                    cout << "\nID: " << data[i].id
+                         << " | " << data[i].nama
+                         << " | Rp " << data[i].harga << endl;
+
+                    ditemukan = true;
+                    i++;
+                }
+
+                break;
+            }
+            else if (data[tengah].harga < harga) {
+                kiri = tengah + 1;
+            }
+            else {
+                kanan = tengah - 1;
+            }
+        }
+
+        if (!ditemukan)
+            cout << "Paket tidak ditemukan.\n";
+    }
+    else {
+        cout << "Pilihan tidak valid!\n";
+    }
 }
