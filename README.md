@@ -16,4 +16,4 @@ aplikasi berbasis C++ yang digunakan untuk mengelola informasi dan pemesanan pak
 melalui keranjang, checkout, serta riwayat pemesanan. Selain itu, program menerapkan konsep struktur data dan algoritma seperti Hash Table, Sorting, BFS, DFS, 
 Dijkstra, dan MST untuk membantu pengelolaan data serta simulasi pencarian rute perjalanan.
 
-Link Presentasi YouTube : 
+Link Presentasi YouTube : https://youtu.be/EEsCpVCeuy4
