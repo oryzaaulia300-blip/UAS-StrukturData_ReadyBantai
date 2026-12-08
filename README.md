@@ -1,4 +1,4 @@
-# UAS-StrukturData_ready_bantai
+# UAS-StrukturData_ReadyBantai
 
 Nama Kelompok : Ready Bantai
 
